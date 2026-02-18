@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đề Kiểm Tra Lịch Sử Số 16</title>
+    <title>Đề Kiểm Tra Lịch Sử Số 14</title>
     <style>
         * {
             margin: 0;
@@ -165,6 +165,10 @@
             margin: 20px 0;
         }
 
+        .answer-key {
+            margin-top: 30px;
+        }
+
         .correct {
             background: #c8e6c9 !important;
             border-left-color: #4caf50 !important;
@@ -200,28 +204,15 @@
             padding-left: 20px;
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 10px 0;
-        }
-
-        th, td {
-            border: 1px solid #ccc;
-            padding: 10px;
-            text-align: left;
-        }
-
-        th {
-            background: #f0f0f0;
-            font-weight: bold;
+        .hidden {
+            display: none;
         }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>ĐỀ KIỂM TRA SỐ 16 - MÔN LỊCH SỬ</h1>
+            <h1>ĐỀ KIỂM TRA SỐ 14 - MÔN LỊCH SỬ</h1>
             <div class="timer" id="timer">Thời gian: 45:00</div>
         </div>
 
@@ -253,339 +244,387 @@
     </div>
 
     <script>
+        // Dữ liệu câu hỏi Phần 1
         const part1Questions = [
             {
                 id: 1,
-                question: "Từ năm 2010, GDP của Trung Quốc đứng vị trí thứ mấy trên thế giới?",
-                options: ["Thứ 2.", "Thứ 3.", "Thứ 4.", "Thứ 5."],
+                question: "Thời điểm kinh tế Liên Xô và các nước Đông Âu bắt đầu suy giảm bắt đầu từ",
+                options: [
+                    "nửa sau những năm 70.",
+                    "nửa đầu những năm 60.",
+                    "nửa sau những năm 80.",
+                    "nửa sau những năm 50."
+                ],
                 correct: 0
             },
             {
                 id: 2,
-                question: "Nguyên nhân nào sau đây dẫn tới một số nước ở châu Á, Đông Âu, Mỹ Latinh lựa chọn con đường đi lên xây dựng chủ nghĩa xã hội?",
+                question: "Nội dung nào sau đây phản ánh đúng nhiệm vụ của cách mạng tháng Mười năm 1917 ở nước Nga?",
                 options: [
-                    "Chịu hậu quả nặng nề của chủ nghĩa thực dân.",
-                    "Đáp ứng được yêu cầu thực tiễn của đất nước.",
-                    "Sự chọn lựa bắt buộc do bị bao vây, cấm vận.",
-                    "Để nhận được sự viện trợ to lớn từ Liên Xô."
+                    "Lật đổ Chính phủ tư sản lâm thời.",
+                    "Lật đổ chế độ phản động thuộc địa.",
+                    "Lật đổ chế độ chuyên chế Nga hoàng.",
+                    "Thống nhất đất nước về nhà nước."
                 ],
-                correct: 1
+                correct: 0
             },
             {
                 id: 3,
-                question: "\"Lá cờ thêu sáu chữ vàng\", \"bóp nát quả cam\" là những biểu tượng về người anh hùng nào trong lịch sử dân tộc Việt Nam?",
-                options: ["Lý Thường Kiệt.", "Trần Quốc Toản.", "Trần Quốc Tuấn.", "Hồ Nguyên Trừng."],
-                correct: 1
+                question: "Sự kiện nào sau đây đã đánh dấu dân tộc Việt Nam rơi vào thời kỳ Bắc thuộc?",
+                options: [
+                    "Khởi nghĩa Hai Bà Trưng thất bại (43).",
+                    "Cuộc khởi nghĩa Bà Triệu bị đàn áp (248).",
+                    "Cuộc khởi nghĩa của Lý Nam Đế (542).",
+                    "Thất bại của An Dương Vương (179 TCN)."
+                ],
+                correct: 3
             },
             {
                 id: 4,
-                question: "Thời kỳ Bắc thuộc, vũ khí quan trọng để nhân dân Việt Nam đánh bại âm mưu đồng hoá của phong kiến phương Bắc là gì?",
+                question: "Cuộc kháng chiến của nhà Hồ nhằm chống lại sự xâm lược của kẻ thù nào sau đây?",
                 options: [
-                    "Nền kinh tế nông nghiệp phát triển.",
-                    "Truyền thống yêu nước của người Việt.",
-                    "Giữ được tất cả phong tục tập quán.",
-                    "Tiếp thu văn hóa Trung Hoa, Ấn Độ."
+                    "Hán.",
+                    "Minh.",
+                    "Tống.",
+                    "Nguyên."
                 ],
                 correct: 1
             },
             {
                 id: 5,
-                question: "Một trong những nội dung của mục tiêu, hành động mang tính toàn cầu đến năm 2030 của Liên hợp quốc là gì?",
-                options: ["Chống thất nạn nghiệp.", "Quyền tự do chính trị.", "Chống bạo lực gia đình.", "Chất lượng giáo dục."],
-                correct: 3
-            },
-            {
-                id: 6,
-                question: "Nguyên nhân chủ yếu dẫn tới cục diện hai cực, hai phe sau Chiến tranh thế giới thứ hai là gì?",
+                question: "Những quốc gia nào sau đây đóng vai trò quyết định, thống nhất thành lập tổ chức Liên hợp quốc?",
                 options: [
-                    "Do sự đối lập về mục tiêu và chiến lược giữa hai cường quốc Liên Xô và Mĩ.",
-                    "Mâu thuẫn về vấn đề thị trường và thuộc địa của các nước tư bản chủ nghĩa.",
-                    "Trật tự thế giới có quá nhiều mâu thuẫn của các nước bại trận và thắng trận.",
-                    "Âm mưu tiêu diệt Liên Xô của các nước đế quốc để độc chiếm nguồn dầu mỏ."
-                ],
-                correct: 0
-            },
-            {
-                id: 7,
-                question: "Trong Chiến tranh thế giới hai (1939 - 1945) các nước Đông Dương là thuộc địa của quốc gia nào sau đây?",
-                options: ["Nhật.", "Anh.", "Pháp.", "Mỹ."],
-                correct: 0
-            },
-            {
-                id: 8,
-                question: "Nguyên tắc nào sau đây không được xác định trong Hiệp ước Bali (2-1976) của tổ chức ASEAN?",
-                options: [
-                    "Giải quyết tranh chấp bằng biện pháp hòa bình.",
-                    "Không can thiệp vào công việc nội bộ của nhau.",
-                    "Đẩy mạnh hợp tác về quân sự ở Đông Nam Á.",
-                    "Hợp tác phát triển có hiệu quả trong các lĩnh vực."
+                    "Liên Xô, Anh, Pháp.",
+                    "Liên Xô, Mỹ, Đức.",
+                    "Liên Xô, Mỹ, Anh.",
+                    "Liên Xô, Nhật, Đức."
                 ],
                 correct: 2
             },
             {
-                id: 9,
-                question: "Vấn đề biển Đông có tác động như thế nào đến sự hợp tác và phát triển của Cộng đồng ASEAN?",
+                id: 6,
+                question: "Trật tự thế giới hai cực Ian-ta sau Chiến tranh thế giới thứ hai có tác động như thế nào đối với Việt Nam?",
                 options: [
-                    "Thách thức lớn đối với sự phát triển của Cộng đồng ASEAN.",
-                    "Cần tập hợp sự đoàn kết của các nước ASEAN để giải quyết.",
-                    "Giúp các nước Đông Nam Á trở thành một khối thống nhất.",
-                    "Xóa bỏ những mâu thuẫn để cùng nhau hợp tác và phát triển."
+                    "Việt Nam là nơi xảy ra cuộc chiến tranh cục bộ duy nhất.",
+                    "Việt Nam trở thành tâm điểm của mâu thuẫn Đông - Tây.",
+                    "Quá trình hội nhập của Việt Nam không đạt được kết quả.",
+                    "Cách mạng ở Việt Nam gặp nhiều khó khăn và thử thách."
                 ],
-                correct: 0
+                correct: 3
+            },
+            {
+                id: 7,
+                question: "Năm 1997, hai quốc gia nào được kết nạp, trở thành thành viên thứ 8 và thứ 9 của Hiệp hội các quốc gia Đông Nam Á (ASEAN)?",
+                options: [
+                    "Việt Nam và Cam-pu-chia.",
+                    "In-đô-nê-xi-a và Ma-lai-xi-a.",
+                    "Phi-líp-pin và Xin-ga-po.",
+                    "Lào và Mi-an-ma."
+                ],
+                correct: 3
+            },
+            {
+                id: 8,
+                question: "Năm 1963, tổ chức MAPHILINDO được thành lập bao gồm một trong những quốc gia nào sau đây?",
+                options: [
+                    "Việt Nam.",
+                    "Cam-pu-chia.",
+                    "Thái Lan.",
+                    "In-đô-nê-xi-a."
+                ],
+                correct: 3
+            },
+            {
+                id: 9,
+                question: "Nội dung phản ánh đúng ý nghĩa của quá trình mở rộng thành viên từ ASEAN 5 đến ASEAN 10 là",
+                options: [
+                    "phù hợp với mong muốn, lợi ích của các nước trên thế giới.",
+                    "góp phần nâng cao vị thế của Hiệp hội trên trường quốc tế.",
+                    "làm phá sản hoàn toàn chiến lược toàn cầu của đế quốc Mỹ.",
+                    "ASEAN trở thành tổ chức liên kết khu vực thành công nhất."
+                ],
+                correct: 1
             },
             {
                 id: 10,
-                question: "Ngày 9-8-1945, quân đội Liên Xô đã tấn công đối tượng nào sau đây?",
-                options: ["Quân Đức ở Béc-lin.", "Đạo quân Quan Đông.", "Nhật ở Đông Dương.", "Tàn dư phát xít Đức."],
+                question: "Sau Cách mạng tháng Tám năm 1945, quân đội quốc gia nào sau đây vào phía Nam vĩ tuyến 16 của Việt Nam để giải giáp quân đội Nhật Bản?",
+                options: [
+                    "Mỹ.",
+                    "Anh.",
+                    "Pháp.",
+                    "Tưởng."
+                ],
                 correct: 1
             },
             {
                 id: 11,
-                question: "Nội dung nào sau đây là đường lối của cuộc kháng chiến chống Pháp (1945 – 1954) được Đảng Cộng sản Đông Dương đề ra?",
-                options: ["Đoàn kết.", "Toàn Đảng.", "Toàn diện.", "Toàn quốc."],
+                question: "Một trong những điểm giống nhau của chiến lược Việt Nam hóa chiến tranh (1969-1973) và chiến lược chiến tranh cục bộ (1965-1968) mà Mỹ đã thực hiện ở miền Nam là",
+                options: [
+                    "lực lượng chiến đấu chủ yếu.",
+                    "phạm vi thực hiện chiến tranh.",
+                    "mục đích tiến hành chiến tranh.",
+                    "thủ đoạn mới được thực hiện."
+                ],
                 correct: 2
             },
             {
                 id: 12,
-                question: "Nội dung nào sau đây phản ánh đúng âm mưu của Mỹ khi giữ lại hơn 2 vạn cố vấn ở miền Nam Việt Nam sau Hiệp định Paris 1973?",
+                question: "Một trong những nguyên nhân thúc đẩy quân dân Việt Nam phải tập trung lực lượng binh khí kỹ thuật để giải phóng miền Nam trước mùa mưa năm 1975 là",
                 options: [
-                    "Tiếp tục Việt Nam hóa chiến tranh.",
-                    "Khắc phục hậu quả của chiến tranh.",
-                    "Thừa nhận sự thất bại ở Việt Nam.",
-                    "Từ bỏ chiến tranh ở Đông Dương."
+                    "Trung Quốc đã ép Việt Nam phải đánh nhanh.",
+                    "khi mùa mưa đến vấn đề đánh lớn sẽ gặp bất lợi.",
+                    "lo ngại Mỹ về việc sẽ can thiệp trở lại miền Nam.",
+                    "nhằm tranh thủ nguồn viện trợ to lớn từ Liên Xô."
                 ],
-                correct: 0
+                correct: 1
             },
             {
                 id: 13,
-                question: "Thủ đoạn mới được Mỹ sử dụng trong chiến lược Việt Nam hóa chiến tranh (1969-1973) là",
+                question: "Trong thời kì chống Mỹ, cứu nước (1954 - 1975), miền Bắc Việt Nam thực hiện việc tiếp tế và chi viện thường xuyên cho cách mạng miền Nam chủ yếu qua tuyến đường nào sau đây?",
                 options: [
-                    "trực thăng vận và thiết xa vận.",
-                    "tiến hành thỏa hiệp với Liên Xô.",
-                    "xây dựng nhiều ấp chiến lược.",
-                    "tiến hành phá hoại miền Bắc."
-                ],
-                correct: 1
-            },
-            {
-                id: 14,
-                question: "Đường lối đổi mới ở Việt Nam từ năm 1986 khẳng định, đổi mới là",
-                options: [
-                    "thay đổi quan niệm về chủ nghĩa xã hội.",
-                    "không thay đổi mục tiêu xã hội chủ nghĩa.",
-                    "lấy chính trị, xã hội là nhiệm vụ trọng tâm.",
-                    "từng bước xoá bỏ cơ chế quản lí kinh tế cũ."
-                ],
-                correct: 1
-            },
-            {
-                id: 15,
-                question: "Nguyên nhân chủ quan nào sau đây thúc đẩy Đảng Cộng sản Việt Nam tiến hành sự nghiệp đổi mới đất nước (từ năm 1986)?",
-                options: [
-                    "Liên Xô và các nước Đông Âu đã tan rã một cách nhanh chóng.",
-                    "Xu thế khu vực hóa đã xuất hiện và ngày càng diễn ra mạnh mẽ.",
-                    "Cuộc khủng hoảng kinh tế – xã hội ở Việt Nam trở nên trầm trọng.",
-                    "Công cuộc cải cách mở cửa ở Trung Quốc đạt nhiều thành tựu lớn."
-                ],
-                correct: 2
-            },
-            {
-                id: 16,
-                question: "Năm 1950, quốc gia xã hội chủ nghĩa đầu tiên trên thế giới thiết lập quan hệ ngoại giao với Việt Nam Dân chủ Cộng hòa là",
-                options: ["Liên Xô.", "Trung Quốc.", "Triều Tiên.", "Tiệp Khắc."],
-                correct: 1
-            },
-            {
-                id: 17,
-                question: "Trong Chiến tranh thế giới thứ hai, Đảng Cộng sản Đông Dương đã ủng hộ lực lượng nào sau đây?",
-                options: ["Khối Hiệp ước.", "Phe Đồng minh.", "Khối Liên minh.", "Các nước Đông Âu."],
-                correct: 1
-            },
-            {
-                id: 18,
-                question: "Nội dung nào sau đây phản ánh đúng kết quả mà cách mạng Việt Nam đạt được khi ký Hiệp định Giơ-ne-vơ năm 1954?",
-                options: ["Thống nhất đất nước.", "Miền Bắc giải phóng.", "Miền Nam giải phóng.", "Đánh bại đế quốc Mỹ."],
-                correct: 1
-            },
-            {
-                id: 19,
-                question: "Nội dung nào sau đây phản ánh không đúng về yếu tố quê hương, gia đình ảnh hưởng đến cuộc đời, sự nghiệp cách mạng của Hồ Chí Minh?",
-                options: [
-                    "Các tân thư, tân báo và tư tưởng mới du nhập.",
-                    "Truyền thống yêu nước của quê hương Nghệ An.",
-                    "Sự giáo dục chuẩn mực của thân phụ và thân mẫu.",
-                    "Truyền thống hiếu học, khoa bảng ở đất Nam Đàn."
-                ],
-                correct: 0
-            },
-            {
-                id: 20,
-                question: "Những hoạt động đối ngoại của Chủ tịch Hồ Chí Minh trong giai đoạn 1945 – 1969 không có tác dụng nào sau đây đối với cuộc kháng chiến chống Pháp và chống Mỹ?",
-                options: [
-                    "Nhận được viện trợ lớn từ Liên Xô, Trung Quốc.",
-                    "Tranh thủ sự đồng tình, ủng hộ của bạn bè quốc tế.",
-                    "Củng cố và duy trì khối đại đoàn kết toàn dân tộc.",
-                    "Thể hiện lập trường chính nghĩa của kháng chiến."
-                ],
-                correct: 2
-            },
-            {
-                id: 21,
-                question: "Nhận định nào sau đây là đúng về chủ trương tiến hành các hoạt động ngoại giao của Chủ tịch Hồ Chí Minh trong giai đoạn 1945 - 1969?",
-                options: [
-                    "Ngoại giao phải dựa vào nội lực và tranh thủ ngoại lực, phát huy tính chính nghĩa.",
-                    "Ngoại giao phải lấy quân sự làm nền tảng, xây dựng sức mạnh quân sự để răn đe.",
-                    "Ngoại giao chỉ mở ở giai đoạn cuối của cuộc kháng chiến để tiết kiệm xương máu.",
-                    "Ngoại giao cần dựa vào sự ủng hộ của khối xã hội chủ nghĩa, Liên Xô, Trung Quốc."
-                ],
-                correct: 0
-            },
-            {
-                id: 22,
-                question: "Nhận định nào sau đây là đúng về thành tựu của công cuộc đổi mới đất nước Việt Nam được tiến hành từ năm 1986",
-                options: [
-                    "Việt Nam đã nhanh chóng trở thành một nước phát triển.",
-                    "Việt Nam đã khẳng định được vị thế đứng đầu ở Châu Á.",
-                    "Việt Nam đã thoát nghèo, trở thành nước công nghiệp mới.",
-                    "Việt Nam có sự phát triển nhanh chóng trong công cuộc Đổi mới."
+                    "Đường hàng không quốc tế.",
+                    "Căn cứ bí mật trên Trường Sa.",
+                    "Mượn đường qua đất Thái Lan.",
+                    "Đường mòn Hồ Chí Minh."
                 ],
                 correct: 3
             },
             {
-                id: 23,
-                question: "Từ những thắng lợi của Cách mạng Việt Nam trong kháng chiến chống Pháp và chống Mĩ, bài học kinh nghiệm quan trọng nhất cho công cuộc xây dựng và bảo vệ tổ quốc hiện nay là",
+                id: 14,
+                question: "Một trong những thành tựu về kinh tế Việt Nam đạt được trong 5 năm đầu công cuộc đổi mới (1986 - 1990) là",
                 options: [
-                    "sự lãnh đạo của Đảng là nhân tố hàng đầu quyết định thắng lợi của cách mạng Việt Nam.",
-                    "thực hiện hai nhiệm vụ trọng tâm là kháng chiến và kiến quốc luôn song song với nhau.",
-                    "đặt lực lượng vũ trang trong tình trạng sẵn sàng chiến đấu chống xâm lược từ bên ngoài.",
-                    "tăng cường quan hệ ngoại giao với các nước Đông Âu để tranh thủ sự ủng hộ của quốc tế."
+                    "hoàn thành công nghiệp hóa đất nước.",
+                    "trở thành nước xuất khẩu gạo hàng đầu.",
+                    "xây dựng thành công nhà nước pháp quyền.",
+                    "hàng tiêu dùng dồi dào hơn trước đó."
+                ],
+                correct: 3
+            },
+            {
+                id: 15,
+                question: "Nguyên nhân cơ bản dẫn đến khủng hoảng kinh tế - xã hội ở Việt Nam trong những năm 1976 - 1985 là do",
+                options: [
+                    "sai lầm về chủ trương, đường lối phát triển kinh tế.",
+                    "cuộc khủng hoảng ở Liên Xô và các nước Đông Âu.",
+                    "nền kinh tế hoàn toàn phụ thuộc vào xuất khẩu gạo.",
+                    "chính sách cấm vận của Mĩ và các nước phương Tây."
+                ],
+                correct: 0
+            },
+            {
+                id: 16,
+                question: "Các hoạt động đối ngoại thực hiện trong giai đoạn từ sau cách mạng tháng Tám đến trước ngày 19-12-1946 có ý nghĩa như thế nào đối với cách mạng Việt Nam?",
+                options: [
+                    "Các nước xã hội chủ nghĩa đã công nhận Việt Nam.",
+                    "Tập hợp quần chúng đứng dưới ngọn cờ của Đảng.",
+                    "Tạo ra phong trào phản chiến mạnh mẽ ở châu Á.",
+                    "Bảo vệ thành quả của cách mạng tháng Tám 1945."
+                ],
+                correct: 3
+            },
+            {
+                id: 17,
+                question: "Từ năm 1986 đến nay, Việt Nam đã ký các hiệp ước về biên giới trên đất liền với quốc gia nào sau đây?",
+                options: [
+                    "Trung Quốc.",
+                    "Ấn Độ.",
+                    "Liên Xô.",
+                    "Triều Tiên."
+                ],
+                correct: 0
+            },
+            {
+                id: 18,
+                question: "Một trong những những hoạt động hỗ trợ nhân đạo của Việt Nam hiện nay đang được thực hiện ở",
+                options: [
+                    "Mỹ.",
+                    "Đức.",
+                    "Anh.",
+                    "Cuba."
+                ],
+                correct: 3
+            },
+            {
+                id: 19,
+                question: "Một trong những điểm khác biệt trong con đường cứu nước của Nguyễn Ái Quốc so với Phan Châu Trinh là",
+                options: [
+                    "mục tiêu giải phóng dân tộc Việt Nam.",
+                    "cống hiến hết mình cho cách mạng.",
+                    "khuynh hướng cách mạng cứu nước.",
+                    "ý chí mãnh liệt, muốn đất nước độc lập."
+                ],
+                correct: 2
+            },
+            {
+                id: 20,
+                question: "Một trong những quốc gia ở châu Á đã dựng tượng đài Chủ tịch Hồ Chí Minh là",
+                options: [
+                    "Ấn Độ.",
+                    "Ai Cập.",
+                    "Cuba.",
+                    "An-giê-ri."
+                ],
+                correct: 0
+            },
+            {
+                id: 21,
+                question: "Nhận xét nào là đúng về quá trình khảo sát, lựa chọn con đường cứu nước mới cho dân tộc của Nguyễn Ái Quốc?",
+                options: [
+                    "Có vận dụng sáng tạo chủ nghĩa Mác – Lênin.",
+                    "Tìm hiểu thực tế về chủ nghĩa quốc gia cải lương.",
+                    "Chịu ảnh hưởng sâu sắc bởi \"Triết học Ánh sáng\".",
+                    "Từ chủ nghĩa yêu nước đến chủ nghĩa cộng sản."
+                ],
+                correct: 3
+            },
+            {
+                id: 22,
+                question: "Nhận định nào sau đây là đúng về vai trò của Mặt trận Tổ quốc Việt Nam trong công cuộc đổi mới đất nước ở Việt Nam hiện nay?",
+                options: [
+                    "Công cụ thi hành chủ trương đường lối của Đảng và chính sách, pháp luật của nhà nước.",
+                    "Điều kiện tiên quyết để kết nối với đồng bào Việt Nam ở nước ngoài hướng về Tổ quốc.",
+                    "Cơ sở chính trị của chính quyền nhân dân, bảo vệ quyền, lợi ích hợp pháp của nhân dân.",
+                    "Soạn thảo ra các văn bản pháp luật để bảo vệ quyền và lợi ích hợp pháp của người dân."
+                ],
+                correct: 2
+            },
+            {
+                id: 23,
+                question: "Thực tiễn cách mạng Việt Nam từ năm 1930 đã để lại bài học quý báu và xuyên suốt nào sau đây?",
+                options: [
+                    "Nắm vững ngọn cờ độc lập dân tộc và chủ nghĩa xã hội.",
+                    "Sự nghiệp cách mạng là của Đảng Cộng sản Việt Nam.",
+                    "Đẩy mạnh công tác tự phê trong nội bộ đảng cầm quyền.",
+                    "Phát huy sự đoàn kết của nhân dân ba nước Đông Dương."
                 ],
                 correct: 0
             },
             {
                 id: 24,
-                question: "Bài học sau đây được rút ra từ sự thành công của các nước công nghiệp mới mà Việt Nam có thể áp dụng để hội nhập thành công với thế giới?",
+                question: "Nhận xét nào sau đây là đúng về việc thỏa thuận đóng quân và phân chia phạm vi ảnh hưởng giữa ba cường quốc trong Hội nghị Ianta (2/1945)?",
                 options: [
-                    "Xây dựng kinh tế hướng ngoại, chú trọng xuất khẩu.",
-                    "Liên kết, hợp tác chặt chẽ với các nước phát triển.",
-                    "Tìm kiếm những nguồn nhiên - nguyên liệu mới.",
-                    "Tham gia các cơ quan chuyên môn của Liên hợp quốc."
+                    "Phân chia phạm vi ảnh hưởng giữa Liên Xô và Pháp.",
+                    "Thực chất là phân chia quyền lợi giữa Mĩ và Liên Xô.",
+                    "Thiết lập một trật tự thế giới có lợi cho nhân lao động.",
+                    "Thúc đẩy quá trình hình thành trật tự thế giới \"đa cực\"."
                 ],
-                correct: 0
+                correct: 1
             }
         ];
 
+        // Dữ liệu câu hỏi Phần 2
         const part2Questions = [
             {
                 id: 1,
                 question: "Cho những thông tin trong bảng sau đây:",
-                document: '<table><tr><th>Thời gian</th><th>Nội dung</th></tr><tr><td>Năm 1960</td><td>Đồng khởi thắng lợi, đánh bại chiến tranh đơn phương của Mỹ.</td></tr><tr><td>Năm 1964</td><td>Chiến thắng Bình Giã, làm phá sản cơ bản chiến tranh đặc biệt của Mỹ.</td></tr><tr><td>Năm 1968</td><td>Thắng lợi Mậu Thân, đánh bại chiến tranh cục bộ của Mỹ.</td></tr><tr><td>Năm 1972</td><td>Cuộc tiến công chiến lược thắng lợi, làm phá sản cơ bản Việt Nam hóa chiến tranh của Mỹ.</td></tr><tr><td>Năm 1975</td><td>Thắng lợi của cuộc Tổng tiến công và nổi dậy mùa xuân 1975, thống nhất đất nước.</td></tr></table>',
+                document: '<table style="width: 100%; border-collapse: collapse; margin: 10px 0;"><tr style="background: #f0f0f0;"><th style="border: 1px solid #ccc; padding: 10px;">Những thắng lợi tiêu biểu</th><th style="border: 1px solid #ccc; padding: 10px;">Nội dung chính</th></tr><tr><td style="border: 1px solid #ccc; padding: 10px;"><strong>Cuộc chiến đấu ở các đô thị phía Bắc vĩ tuyến 16</strong></td><td style="border: 1px solid #ccc; padding: 10px;">Diễn ra từ ngày 19 – 12 – 1946 đến 17 – 2 – 1947 ở các đô thị như: Nam Định, Vinh,... Đặc biệt, ở Hà Nội, các trận đánh ác liệt đã diễn ra tại khu vực Bắc Bộ Phủ, Bưu điện Bờ Hồ, ga Hàng Cỏ, phố Khâm Thiên,…</td></tr><tr><td style="border: 1px solid #ccc; padding: 10px;"><strong>Chiến dịch Việt Bắc thu – đông năm 1947</strong></td><td style="border: 1px solid #ccc; padding: 10px;">Diễn ra từ tháng 10 đến tháng 12 – 1947 khi thực dân Pháp mở cuộc tấn công lên Việt Bắc. Quân đội Việt Nam chủ động bao vây, tiến công đẩy lùi quân Pháp khỏi một số vị trí quan trọng: Chợ Đồn, Chợ Rã, Đoan Hùng,...</td></tr><tr><td style="border: 1px solid #ccc; padding: 10px;"><strong>Chiến dịch Biên giới thu – đông năm 1950</strong></td><td style="border: 1px solid #ccc; padding: 10px;">Diễn ra từ tháng 9 đến tháng 10 – 1950 ở khu vực biên giới Việt – Trung. Quân đội Việt Nam tấn công cứ điểm Đông Khê, mai phục, chặn đánh quân Pháp ở nhiều nơi trên Đường số 4, buộc chúng phải rút chạy.</td></tr><tr><td style="border: 1px solid #ccc; padding: 10px;"><strong>Chiến dịch Điện Biên Phủ 1954</strong></td><td style="border: 1px solid #ccc; padding: 10px;">Sau 56 ngày đêm chiến đấu liên tục, quân đội Việt Nam đã tiêu diệt toàn bộ quân địch ở tập đoàn cứ điểm Điện Biên Phủ. Chiến dịch toàn thắng vào ngày 7-5-1954.</td></tr></table>',
                 subQuestions: [
                     {
                         id: 'a',
-                        text: "Tư liệu đề cập đến những thắng lợi tiêu biểu trên mặt trận quân sự trong cuộc kháng chiến chống Mỹ của nhân dân Việt Nam.",
+                        text: "Tư liệu đề cập đến những thắng lợi tiêu biểu về mặt quân sự trong cuộc kháng chiến toàn quốc chống thực dân Pháp.",
                         correct: true
                     },
                     {
                         id: 'b',
-                        text: "Mỗi thắng lợi trên mặt trận quân sự trong bảng tư liệu trên đều góp phần tạo điều kiện cho thắng lợi trên mặt trận ngoại giao.",
-                        correct: false
+                        text: "Những chiến thắng trên mặt trận quân sự của Việt Nam đều góp phần đưa cuộc kháng chiến đi theo đường lối đã định.",
+                        correct: true
                     },
                     {
                         id: 'c',
-                        text: "Chiến thắng Mậu Thân 1968 đã mở ra cục diện vừa đánh vừa đàm trong cuộc kháng chiến chống Mỹ của nhân dân Việt Nam.",
-                        correct: true
+                        text: "Các chiến dịch quân sự của Việt Nam trong chống Pháp đều được tiến hành nhằm giữ vững thế chủ động tiến công.",
+                        correct: false
                     },
                     {
                         id: 'd',
-                        text: "Những thắng lợi trên mặt trận quân sự có tác động quyết định đối với thắng lợi của cuộc kháng chiến chống Mỹ cứu nước.",
-                        correct: true
+                        text: "Điện Biên Phủ là chiến dịch tiến công lớn nhất, đã kết thúc cuộc kháng chiến toàn quốc chống thực dân Pháp.",
+                        correct: false
                     }
                 ]
             },
             {
                 id: 2,
                 question: "Cho đoạn tư liệu sau đây:",
-                document: '"Quá trình xây dựng khối đoàn kết toàn dân tộc, không tách rời việc củng cố và phát triển các tổ chức chính trị, xã hội. Trên tinh thần Nghị quyết của Đại hội Đảng lần thứ VI, hàng loạt Nghị quyết đã được ban hành nhằm thúc đẩy xây dựng khối đoàn kết toàn dân tộc, như Nghị quyết ngày 3-2-1990 về việc thành lập Hội Cựu chiến binh Việt Nam; Thông tri của Ban Bí thư cùng ngày về việc tổ chức góp ý kiến vào văn kiện Hội nghị Ban Chấp hành Trung ương  Đảng lần thứ 8 về công tác dân vận; Nghị quyết Hội nghị Ban Chấp hành Trung ương Đảng lần thứ 8 (27-3-1990) về đổi mới công tác quần chúng của Đảng..". <br><em>Nguyễn Ngọc Mão (Chủ biên), Lịch sử Việt Nam, tập 15, NXB. Khoa học xã hội 2017, tr. 86</em>',
+                document: '"Bên cạnh việc đổi mới về tư duy kinh tế là đổi mới về chính trị. Đại hội VI (12-1986) nhấn mạnh đến việc đổi mới về chính trị phải được tiến hành tích cực và vững chắc để không gây mất ổn định về chính trị và làm phương hại đến toàn bộ công cuộc đổi mới. Trong việc đổi mới về chính trị, Đảng phải chú trọng đến các vấn đề như, dân chủ hóa xã hội, "lấy dân làm gốc", đối mới nội dung, phương thức hoạt động của các đoàn thể quần chúng theo phương châm: "dân biết, dân bàn, dân làm, dân kiểm tra"…" <br><em>Nguyễn Ngọc Mão (Chủ biên), Lịch sử Việt Nam, tập 15, NXB. Khoa học xã hội 2017, tr. 38</em>',
                 subQuestions: [
                     {
                         id: 'a',
-                        text: "Tư liệu đề cập đến quan điểm xây dựng, củng cố, phát triển khối đại đoàn kết dân tộc trong công cuộc đổi mới ở Việt Nam.",
+                        text: "Tư liệu đề cập đến quan điểm đổi mới chính trị trong công cuộc đổi mới đất nước ở Việt Nam từ năm 1986.",
                         correct: true
                     },
                     {
                         id: 'b',
-                        text: "Trong công cuộc đổi mới đất nước, khối đại đoàn kết dân tộc đã được hình thành thông qua xây dựng mặt trận dân tộc.",
+                        text: "Đổi mới chính trị là trọng tâm của công cuộc đổi mới, phải được tiến hành từng bước, vững chắc và tích cực.",
                         correct: false
                     },
                     {
                         id: 'c',
-                        text: "Việc xây dựng các tổ chức chính trị, xã hội, tổ chức quần chúng nhằm thúc đẩy xây dựng khối đại đoàn kết dân tộc.",
-                        correct: true
+                        text: "Trong đổi mới chính trị, cần chú trọng quan điểm \"lấy dân làm gốc\", do nhân dân lãnh đạo và quản lý.",
+                        correct: false
                     },
                     {
                         id: 'd',
-                        text: "Hiện nay, khối đại đoàn kết dân tộc vẫn được phát huy cao độ trong đấu tranh giải phóng dân tộc và bảo vệ tổ quốc.",
-                        correct: false
+                        text: "Công cuộc đổi mới ở Việt Nam được tiến hành toàn diện và đồng bộ, kiên định mục tiêu của chủ nghĩa xã hội.",
+                        correct: true
                     }
                 ]
             },
             {
                 id: 3,
                 question: "Cho đoạn tư liệu sau đây:",
-                document: '"Ngày 2-1-1950, Chủ tịch Hồ Chí Minh đi Trung Quốc, ngày 14-1-1950 Chủ tịch Hồ Chí Minh tuyên bố sẵn sàng thiết lập quan hệ ngoại giao với các nước trên thế giới và khẳng định "Chính phủ Việt Nam Dân chủ Cộng hòa là chính phủ hợp pháp duy nhất của toàn thể nhân dân Việt Nam. Căn cứ trên quyền lợi chung, Chính phủ Việt Nam dân chủ cộng hòa sẵn sang đặt quan hệ ngoại giao với chính phủ nước nào tôn trọng quyền bình đẳng, chủ quyền lãnh thổ và chủ quyền quốc gia của nước Việt Nam để cùng nhau bảo vệ hòa bình và xây đắp nền dân chủ thế giới".<br><em>Phạm Đức Thuận: Giáo trình Lịch sử ngoại giao Việt Nam, NXB Đại học Cần Thơ, 2018, tr 117</em>',
+                document: '"Trật tự thế giới này được hình thành như thế nào, còn tùy thuộc ở nhiều nhân tố: Sự phát triển về thực lực kinh tế, chính trị, quân sự của các cường quốc Mỹ, Nga, Trung Quốc, Anh, Pháp, Nhật Bản, Đức trong cuộc chạy đua về sức mạnh quốc gia tổng hợp…; Sự lớn mạnh của lực lượng cách mạng thế giới (sự thành bại của công cuộc cải cách, đổi mới ở các nước xã hội chủ nghĩa);…Sự phát triển của cách mạng khoa học-kĩ thuật sẽ còn tiếp tục tạo ra những "đột phá" và biến chuyển trên cục diện thế giới".<br><em>(Nguyễn Anh Thái (Chủ biên), Lịch sử thế giới hiện đại, NXB Giáo dục Việt Nam, Hà Nội, 2021, tr.424)</em>',
                 subQuestions: [
                     {
                         id: 'a',
-                        text: "Tư liệu đề cập đến chính sách và quan điểm ngoại giao của Việt Nam trong cuộc kháng chiến chống Mỹ.",
-                        correct: false
+                        text: "Tư liệu đề cập đến sự hình thành của trật tự thế giới mới sau Chiến tranh lạnh.",
+                        correct: true
                     },
                     {
                         id: 'b',
-                        text: "Từ năm 1950, Việt Nam Dân chủ cộng hòa đã được nhiều nước công nhận và đặt quan hệ ngoại giao.",
+                        text: "Sau Chiến tranh lạnh, trật tự thế giới mới lấy phát triển kinh tế làm trọng tâm.",
                         correct: true
                     },
                     {
                         id: 'c',
-                        text: "Quan điểm của ngoại giao Việt Nam là hòa bình, tôn trọng các quyền dân tộc cơ bản của các quốc gia.",
-                        correct: true
+                        text: "Sự lớn mạnh của hệ thống xã hội chủ nghĩa có tác động đến trật tự thế giới mới.",
+                        correct: false
                     },
                     {
                         id: 'd',
-                        text: "Ngoại giao trong kháng chiến chống Pháp và chống Mỹ đều đóng vai trò quyết định đưa đến thắng lợi cuối cùng.",
-                        correct: false
+                        text: "Trật tự thế giới mới đã và đang hình thành theo xu thế đa cực, nhiều trung tâm.",
+                        correct: true
                     }
                 ]
             },
             {
                 id: 4,
                 question: "Cho đoạn tư liệu sau đây:",
-                document: '"Hiến chương Liên Hợp Quốc quy định mục đích cao nhất của Liên Hợp Quốc là nhằm duy trì hòa bình, an ninh thế giới. Để thực hiện những mục đích trên, Hiến chương quy định Liên Hợp  Quốc sẽ hành động dựa theo những nguyên tắc: chủ quyền bình đẳng giữa các quốc gia và quyền dân tộc tự quyết; tôn trọng toàn vẹn lãnh thổ và độc lập chính trị của tất cả các nước; giải quyết các tranh chấp quốc tế bằng phương pháp hoà bình; chung sống hoà bình và đảm bảo sự nhất trí giữa 5 cường quốc (Liên Xô, Mĩ, Anh, Pháp, Trung Quốc); Liên Hợp Quốc không can thiệp vào công việc nội bộ của bất cứ nước nào."<br><em>Nguyễn Anh Thái: Lịch sử thế giới hiện đại (1917 - 1995), NXB Giáo dục Việt Nam, Hà Nội, 2006, tr227</em>',
+                document: '"Việc Việt Nam trở thành thành viên đầy đủ của ASEAN là một mốc lịch sử trong quan hệ quốc tế ở Đông Nam Á, đã tăng cường vai trò, vị trí của ASEAN với tư cách một tổ chức khu vực quan trọng, góp phần thúc đẩy xu thế hoà bình, ổn định, hợp tác, phát triển và thịnh vượng chung ở Đông Nam Á. Việt Nam gia nhập ASEAN đã góp phần tạo môi trường khu vực thuận lợi cho sự phát triển của Việt Nam trong sự phát triển chung của khu vực, nâng cao vị trí và vai trò của Việt Nam tại Đông Nam Á".<br><em>(Nguyễn Đình Bin (chủ biên), Ngoại giao Việt Nam 1945 – 2000, NXB Chính trị quốc gia, Hà Nội, 2005, tr.351)</em>',
                 subQuestions: [
                     {
                         id: 'a',
-                        text: "Đoạn tư liệu phản ánh mục đích, nguyên tắc hoạt động của tổ chức Liên hợp quốc.",
+                        text: "Tư liệu khẳng định vai trò, vị trí của Việt Nam đối với sự phát triển của tổ chức ASEAN.",
                         correct: true
                     },
                     {
                         id: 'b',
-                        text: "Mục đích hoạt động của Liên hợp quốc là đảm bảo sự nhất trí giữa năm cường quốc.",
+                        text: "Sự kiện Việt Nam gia nhập ASEAN đã quyết định đến sự phát triển, ổn định của khu vực.",
                         correct: false
                     },
                     {
                         id: 'c',
-                        text: "Liên hợp quốc là tổ chức quốc tế lớn nhất, giữ vai trò duy trì hòa bình, an ninh quốc tế.",
+                        text: "Việc Việt Nam gia nhập ASEAN đã thúc đẩy quá trình hòa giải, hòa bình ở Đông Nam Á.",
                         correct: true
                     },
                     {
                         id: 'd',
-                        text: "Liên hợp quốc đã giải quyết tốt mọi tranh chấp quốc tế bằng phương pháp hòa bình.",
+                        text: "Hiện nay, ASEAN đã trở thành tổ chức khu vực lớn nhất, có vị trí quan trọng trên thế giới.",
                         correct: false
                     }
                 ]
             }
         ];
 
+        // Hàm tráo đề
         function shuffleArray(array) {
             const newArray = [...array];
             for (let i = newArray.length - 1; i > 0; i--) {
@@ -595,6 +634,7 @@
             return newArray;
         }
 
+        // Tráo câu hỏi và đáp án
         const shuffledPart1 = part1Questions.map(q => {
             const shuffledOptions = shuffleArray(q.options.map((opt, idx) => ({text: opt, isCorrect: idx === q.correct})));
             return {
@@ -609,6 +649,7 @@
             subQuestions: shuffleArray(q.subQuestions)
         }));
 
+        // Render Phần 1
         function renderPart1() {
             const container = document.getElementById('part1-questions');
             shuffledPart1.forEach((q, index) => {
@@ -630,6 +671,7 @@
             });
         }
 
+        // Render Phần 2
         function renderPart2() {
             const container = document.getElementById('part2-questions');
             shuffledPart2.forEach((q, index) => {
@@ -649,6 +691,7 @@
             });
         }
 
+        // Đồng hồ đếm ngược
         let timeLeft = 45 * 60;
         const timerElement = document.getElementById('timer');
         
@@ -671,11 +714,13 @@
         
         const timerInterval = setInterval(updateTimer, 1000);
 
+        // Chấm điểm
         function gradeExam() {
             let part1Score = 0;
             let part2Score = 0;
             const results = {part1: [], part2: []};
             
+            // Chấm Phần 1
             shuffledPart1.forEach(q => {
                 const selected = document.querySelector('input[name="q' + q.id + '"]:checked');
                 const userAnswer = selected ? parseInt(selected.value) : -1;
@@ -691,6 +736,7 @@
                 });
             });
             
+            // Chấm Phần 2
             shuffledPart2.forEach(q => {
                 let correctCount = 0;
                 const subResults = [];
@@ -710,6 +756,7 @@
                     });
                 });
                 
+                // Tính điểm theo thang
                 if (correctCount === 1) part2Score += 0.1;
                 else if (correctCount === 2) part2Score += 0.25;
                 else if (correctCount === 3) part2Score += 0.5;
@@ -730,6 +777,7 @@
             };
         }
 
+        // Hiển thị kết quả
         function displayResults(gradeResults) {
             const resultBox = document.getElementById('resultBox');
             const scoreDisplay = document.getElementById('scoreDisplay');
@@ -740,6 +788,7 @@
             
             resultBox.classList.add('show');
             
+            // Hiển thị đáp án đúng/sai cho Phần 1
             gradeResults.results.part1.forEach(r => {
                 const questionDiv = document.getElementById('p1q' + r.id);
                 questionDiv.classList.add(r.correct ? 'correct' : 'incorrect');
@@ -754,6 +803,7 @@
                 }
             });
             
+            // Hiển thị đáp án cho Phần 2
             gradeResults.results.part2.forEach(r => {
                 const questionDiv = document.getElementById('p2q' + r.id);
                 questionDiv.classList.add(r.correctCount === 4 ? 'correct' : 'incorrect');
@@ -775,10 +825,12 @@
             });
         }
 
+        // Nộp bài
         function submitExam() {
             clearInterval(timerInterval);
             document.getElementById('submitBtn').disabled = true;
             
+            // Vô hiệu hóa tất cả input
             document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(input => {
                 input.disabled = true;
             });
@@ -786,14 +838,16 @@
             const gradeResults = gradeExam();
             displayResults(gradeResults);
             
+            // Cuộn đến kết quả
             document.getElementById('resultBox').scrollIntoView({behavior: 'smooth'});
         }
 
         document.getElementById('submitBtn').addEventListener('click', submitExam);
 
+        // Khởi tạo
         renderPart1();
         renderPart2();
         updateTimer();
     </script>
 </body>
-</html>
+    </html>
